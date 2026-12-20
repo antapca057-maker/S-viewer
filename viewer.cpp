@@ -68,23 +68,39 @@ static bool LoadWIC(const vector<BYTE>& d, Img& o) {
 }
 static bool LoadFallback(const vector<BYTE>& d, Img& o) {
 #ifdef HAVE_WEBP
-    int w, h;
-    if (WebPGetInfo(d.data(), d.size(), &w, &h)) {
-        uint8_t* p = WebPDecodeBGRA(d.data(), d.size(), &w, &h);
-        if (p) { o.w = w; o.h = h; o.px.assign((uint32_t*)p, (uint32_t*)p + (size_t)w * h); WebPFree(p);
-                 // WebP отдаёт непремультиплицированный альфа-канал
-                 for (auto& x : o.px) { uint32_t a = x >> 24;
-                     x = (a << 24) | ((((x >> 16) & 255) * a / 255) << 16) | ((((x >> 8) & 255) * a / 255) << 8) | ((x & 255) * a / 255); }
-                 return true; }
+    {
+        int w = 0, h = 0;
+        if (WebPGetInfo(d.data(), d.size(), &w, &h)) {
+            uint8_t* p = WebPDecodeBGRA(d.data(), d.size(), &w, &h);
+            if (p) {
+                o.w = w; o.h = h;
+                o.px.assign((uint32_t*)p, (uint32_t*)p + (size_t)w * h);
+                WebPFree(p);
+                // WebP отдаёт непремультиплицированный альфа-канал
+                for (auto& x : o.px) {
+                    uint32_t a = x >> 24;
+                    x = (a << 24) | ((((x >> 16) & 255) * a / 255) << 16)
+                      | ((((x >> 8) & 255) * a / 255) << 8) | ((x & 255) * a / 255);
+                }
+                return true;
+            }
+        }
     }
 #endif
 #ifdef HAVE_STB
-    int w, h, n;
-    unsigned char* p = stbi_load_from_memory(d.data(), (int)d.size(), &w, &h, &n, 4);
-    if (p) { o.w = w; o.h = h; o.px.resize((size_t)w * h);
-        for (size_t i = 0; i < o.px.size(); i++) { uint32_t r = p[i*4], g = p[i*4+1], b = p[i*4+2], a = p[i*4+3];
-            o.px[i] = (a << 24) | ((r*a/255) << 16) | ((g*a/255) << 8) | (b*a/255); }
-        stbi_image_free(p); return true; }
+    {
+        int w = 0, h = 0, n = 0;
+        unsigned char* p = stbi_load_from_memory(d.data(), (int)d.size(), &w, &h, &n, 4);
+        if (p) {
+            o.w = w; o.h = h; o.px.resize((size_t)w * h);
+            for (size_t i = 0; i < o.px.size(); i++) {
+                uint32_t r = p[i*4], g = p[i*4+1], b = p[i*4+2], a = p[i*4+3];
+                o.px[i] = (a << 24) | ((r*a/255) << 16) | ((g*a/255) << 8) | (b*a/255);
+            }
+            stbi_image_free(p);
+            return true;
+        }
+    }
 #endif
     return false;
 }
