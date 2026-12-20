@@ -2,7 +2,7 @@
 
 Лёгкий просмотрщик изображений для Windows в стиле классического «Средства просмотра фотографий Windows», но с расширенной поддержкой форматов. Один `.exe`-файл, без установки и без дополнительных библиотек.
 
-![Скриншот S-viewer]([[https://github.com...](https://private-user-images.githubusercontent.com/254140825/749931813-61307f3c-28c5-49e8-bd0e-b1617ebc337a.PNG?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc3Mzk1MDMsIm5iZiI6MTc5NzczOTIwMywicGF0aCI6Ii8yNTQxNDA4MjUvNzQ5OTMxODEzLTYxMzA3ZjNjLTI4YzUtNDllOC1iZDBlLWIxNjE3ZWJjMzM3YS5QTkc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjIwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIyMFQwNDAwMDNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0zNGNiMmZiYzA2MTdmYjRiYzRlMWI4YjZiY2NhMGIwZjQ4NDNiNzJlMzZjNGY4YTVkNTkyZTljMmQ4MGM2Njk0JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.1DS6OYrBDOPgb--FI2hDiT1V_DQAe0Bw_MUJk742bmQ)](https://github.com/user-attachments/assets/61307f3c-28c5-49e8-bd0e-b1617ebc337a)) <!-- Вставьте сюда ссылку на ваш скриншот из релиза -->
+![Скриншот S-viewer](https://github.com/user-attachments/assets/61307f3c-28c5-49e8-bd0e-b1617ebc337a)
 
 ## Возможности
 
@@ -40,4 +40,3 @@
 Проект собирается автоматически через GitHub Actions (MSYS2/MinGW).
 * **Исходники:** `viewer.cpp`, `viewer.rc`, `app.ico`
 * **Технологии:** Win32 API, WIC, GDI+, `libwebp`, `stb_image`
-
