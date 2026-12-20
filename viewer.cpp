@@ -507,19 +507,22 @@ static void DrawImage(HDC dc, const RECT& ar) {
     int cl = (int)std::max(0.0, std::floor(dx)), ct = (int)std::max(0.0, std::floor(dy));
     int cr = (int)std::min((double)ar.right, std::ceil(dx + dw)), cb = (int)std::min((double)ar.bottom, std::ceil(dy + dh));
     if (cr <= cl || cb <= ct) return;
-    // рисуем только видимый кусок исходника: на большом увеличении GDI не любит огромные прямоугольники
+    // рисуем только видимый кусок исходника
     int sx = std::max(0, (int)std::floor((cl - dx) / s)), sy = std::max(0, (int)std::floor((ct - dy) / s));
     int sx2 = std::min(g_img.w, (int)std::ceil((cr - dx) / s)), sy2 = std::min(g_img.h, (int)std::ceil((cb - dy) / s));
     if (sx2 <= sx || sy2 <= sy) return;
     int ddx = (int)std::lround(dx + sx * s), ddy = (int)std::lround(dy + sy * s);
     int ddw = std::max(1, (int)std::lround((sx2 - sx) * s)), ddh = std::max(1, (int)std::lround((sy2 - sy) * s));
+    int sh = sy2 - sy;
+    // указатель сразу на первую нужную строку; высота = число этих строк, ySrc = 0 (без путаницы с началом отсчёта)
+    const uint32_t* bits = g_img.px.data() + (size_t)sy * g_img.w;
     BITMAPINFO bi = {};
-    bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bi.bmiHeader.biWidth = g_img.w; bi.bmiHeader.biHeight = -g_img.h;
+    bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bi.bmiHeader.biWidth = g_img.w; bi.bmiHeader.biHeight = -sh;
     bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
     int sv = SaveDC(dc);
     IntersectClipRect(dc, 0, 0, ar.right, ar.bottom);
     SetStretchBltMode(dc, s < 1 ? HALFTONE : COLORONCOLOR); SetBrushOrgEx(dc, 0, 0, 0);
-    StretchDIBits(dc, ddx, ddy, ddw, ddh, sx, sy, sx2 - sx, sy2 - sy, g_img.px.data(), &bi, DIB_RGB_COLORS, SRCCOPY);
+    StretchDIBits(dc, ddx, ddy, ddw, ddh, sx, 0, sx2 - sx, sh, bits, &bi, DIB_RGB_COLORS, SRCCOPY);
     RestoreDC(dc, sv);
 }
 static void Paint(HDC hdc) {
